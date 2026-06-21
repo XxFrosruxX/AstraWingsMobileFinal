@@ -1,41 +1,48 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
-
 import { Platform } from 'react-native';
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+const tintColorLight = '#6D28D9'; // Vibrant Electric Purple
+const tintColorDark = '#A78BFA';  // Luminous Purple for dark mode readability
 
 export const Colors = {
   light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
+    background: '#FAFAFA', // Pure minimalist off-white
+    card: '#FFFFFF',       // Crisp white for flat bento cards
+    text: '#171717',       // Deep black for high contrast
+    textSecondary: '#737373', // Muted gray
+    primary: tintColorLight,
+    primaryLight: '#EDE9FE', // Soft purple tint
+    border: '#E5E5E5',       // Subtle border for flat cards
+    icon: '#737373',
+    iconActive: tintColorLight,
+    danger: '#EF4444',
+    success: '#10B981',
+    overlay: 'rgba(0, 0, 0, 0.4)',
+    tabIconDefault: '#737373',
     tabIconSelected: tintColorLight,
   },
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
+    background: '#0A0A0A', // Deep pure black
+    card: '#171717',       // Elevated black for cards
+    text: '#FAFAFA',       // Crisp white text
+    textSecondary: '#A3A3A3', // Muted light gray
+    primary: tintColorDark,
+    primaryLight: 'rgba(139, 92, 246, 0.15)',
+    border: '#262626',
+    icon: '#A3A3A3',
+    iconActive: tintColorDark,
+    danger: '#F87171',
+    success: '#34D399',
+    overlay: 'rgba(0, 0, 0, 0.75)',
+    tabIconDefault: '#A3A3A3',
     tabIconSelected: tintColorDark,
   },
 };
 
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
     sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
     serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
     rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
     mono: 'ui-monospace',
   },
   default: {
@@ -51,3 +58,20 @@ export const Fonts = Platform.select({
     mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
   },
 });
+
+export type ColorblindModeType = 'none' | 'protanopia' | 'tritanopia' | 'achromatopsia';
+
+export const ColorblindOverrides = {
+  protanopia: {
+    light: { danger: '#D97706', success: '#0D9488' }, // Orange and Teal
+    dark: { danger: '#FBBF24', success: '#2DD4BF' },
+  },
+  tritanopia: {
+    light: { primary: '#DC2626', iconActive: '#DC2626', tabIconSelected: '#DC2626', primaryLight: '#FEE2E2' }, // Red instead of Purple
+    dark: { primary: '#F87171', iconActive: '#F87171', tabIconSelected: '#F87171', primaryLight: 'rgba(239, 68, 68, 0.15)' },
+  },
+  achromatopsia: {
+    light: { primary: '#525252', danger: '#171717', success: '#737373', iconActive: '#525252', tabIconSelected: '#525252', primaryLight: '#E5E5E5' }, // Grays
+    dark: { primary: '#A3A3A3', danger: '#FAFAFA', success: '#525252', iconActive: '#A3A3A3', tabIconSelected: '#A3A3A3', primaryLight: 'rgba(163, 163, 163, 0.15)' },
+  }
+};
